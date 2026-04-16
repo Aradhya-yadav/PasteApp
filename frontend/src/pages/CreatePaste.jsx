@@ -52,13 +52,13 @@ const CreatePaste = () => {
       if (editId) {
         // ✏️ UPDATE
         await axios.put(
-          `https://pasteapp-ziza.onrender.com//api/pastes/${editId}`,
+          `https://pasteapp-ziza.onrender.com/api/pastes/${editId}`,
           { content }
         );
         toast.success("Paste updated ✏️");
       } else {
         // ➕ CREATE
-        await axios.post("https://pasteapp-ziza.onrender.com//api/pastes", {
+        await axios.post("https://pasteapp-ziza.onrender.com/api/pastes", {
           content,
           userId: user.uid,
         });

@@ -9,7 +9,7 @@ const Dashboard = () => {
   ========================= */
   useEffect(() => {
     axios
-      .get("https://pasteapp-ziza.onrender.com//api/pastes")
+      .get("https://pasteapp-ziza.onrender.com/api/pastes")
       .then((res) => setPastes(res.data))
       .catch((err) => console.log(err));
   }, []);

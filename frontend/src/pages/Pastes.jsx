@@ -6,18 +6,18 @@ const Pastes = () => {
 
   useEffect(() => {
     axios
-      .get("https://pasteapp-ziza.onrender.com//api/pastes")
+      .get("https://pasteapp-ziza.onrender.com/api/pastes")
       .then((res) => setPastes(res.data));
   }, []);
 
   const handleDelete = async (id) => {
-    await axios.delete(`https://pasteapp-ziza.onrender.com//api/pastes/${id}`);
+    await axios.delete(`https://pasteapp-ziza.onrender.com/api/pastes/${id}`);
     setPastes((prev) => prev.filter((p) => p.id !== id));
   };
 
   const handleLike = async (id) => {
     const res = await axios.post(
-      `https://pasteapp-ziza.onrender.com//api/pastes/like/${id}`
+      `https://pasteapp-ziza.onrender.com/api/pastes/like/${id}`
     );
 
     setPastes((prev) =>
