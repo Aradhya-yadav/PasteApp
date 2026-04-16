@@ -19,7 +19,7 @@ const CreatePaste = () => {
       if (editId) {
         try {
           const res = await axios.get(
-            `http://localhost:5000/api/pastes/${editId}`
+            `https://pasteapp-ziza.onrender.com/api/pastes/${editId}`
           );
           setContent(res.data.content);
         } catch (err) {
@@ -52,13 +52,13 @@ const CreatePaste = () => {
       if (editId) {
         // ✏️ UPDATE
         await axios.put(
-          `http://localhost:5000/api/pastes/${editId}`,
+          `https://pasteapp-ziza.onrender.com//api/pastes/${editId}`,
           { content }
         );
         toast.success("Paste updated ✏️");
       } else {
         // ➕ CREATE
-        await axios.post("http://localhost:5000/api/pastes", {
+        await axios.post("https://pasteapp-ziza.onrender.com//api/pastes", {
           content,
           userId: user.uid,
         });

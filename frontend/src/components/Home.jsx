@@ -17,7 +17,7 @@ const Home = () => {
   useEffect(() => {
     if (pasteId) {
       axios
-        .get(`http://localhost:5000/api/pastes/single/${pasteId}`)
+        .get(`https://pasteapp-ziza.onrender.com/api/pastes/single/${pasteId}`)
         .then((res) => {
           setTitle(res.data.title);
           setValue(res.data.content);
@@ -44,7 +44,7 @@ const Home = () => {
       if (pasteId) {
         // ✏️ UPDATE
         await axios.put(
-          `http://localhost:5000/api/pastes/${pasteId}`,
+          `https://pasteapp-ziza.onrender.com/api/pastes/${pasteId}`,
           {
             title,
             content: value,
@@ -53,7 +53,7 @@ const Home = () => {
         toast.success("Updated ✅");
       } else {
         // 🆕 CREATE
-        await axios.post("http://localhost:5000/api/pastes", {
+        await axios.post("https://pasteapp-ziza.onrender.com/api/pastes", {
           title,
           content: value,
           userId: user.uid,

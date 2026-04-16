@@ -15,7 +15,7 @@ const ViewPaste = () => {
     const fetchPaste = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/pastes/single/${pasteId}`
+          `https://pasteapp-ziza.onrender.com/api/pastes/single/${pasteId}`
         );
 
         if (!res.data) {
