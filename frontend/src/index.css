@@ -1,0 +1,159 @@
+
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+@import "tailwindcss";
+/* 🌐 Reset */
+body {
+  margin: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🧱 Body */
+body {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* 🌙 Dark Mode */
+.dark body {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* 📦 Main container (IMPORTANT 🔥) */
+.app-container {
+  max-width: 1000px;   /* 👈 thoda narrow kiya */
+  margin: 0 auto;      /* 👈 center */
+  padding: 20px;       /* 👈 side space */
+}
+
+/* Smooth text */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.menu a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: yellow;
+}
+
+.btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  background: linear-gradient(to right, #facc15, #ec4899);
+  color: black;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+.btn-blue { @apply bg-blue-500 px-3 py-1 rounded-lg hover:bg-blue-600; }
+.btn-yellow { @apply bg-yellow-500 px-3 py-1 rounded-lg hover:bg-yellow-600; }
+.btn-green { @apply bg-green-500 px-3 py-1 rounded-lg hover:bg-green-600; }
+.btn-purple { @apply bg-purple-500 px-3 py-1 rounded-lg hover:bg-purple-600; }
+.btn-red { @apply bg-red-500 px-3 py-1 rounded-lg hover:bg-red-600; }
+
+/* 🔥 Tailwind base */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌐 Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🧱 Body */
+body {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  background-color: #0f172a; /* dark default */
+  color: #f9fafb;
+}
+
+/* 🌙 Light Mode */
+html.light body {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* ✨ Smooth text */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 🎨 Glass effect (reuse anywhere) */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* 🎬 Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🔥 BUTTONS (IMPORTANT FIX) */
+@layer components {
+  .btn-blue {
+    @apply bg-blue-500 px-3 py-1 rounded-lg hover:bg-blue-600 transition;
+  }
+
+  .btn-yellow {
+    @apply bg-yellow-500 px-3 py-1 rounded-lg hover:bg-yellow-600 transition;
+  }
+
+  .btn-green {
+    @apply bg-green-500 px-3 py-1 rounded-lg hover:bg-green-600 transition;
+  }
+
+  .btn-purple {
+    @apply bg-purple-500 px-3 py-1 rounded-lg hover:bg-purple-600 transition;
+  }
+
+  .btn-red {
+    @apply bg-red-500 px-3 py-1 rounded-lg hover:bg-red-600 transition;
+  }
+}
